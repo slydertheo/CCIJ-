@@ -1,0 +1,33 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# CI/CD
+.gitlab-ci.yml
+build.env
+release-notes.md
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Docs
+*.md
+README*
+
+# Mockups / prototypes (ne pas exposer en prod)
+mockups/
+
+# Backend & DB (services séparés via docker-compose)
+backend/
+database/
+
+# IDE
+.vscode
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

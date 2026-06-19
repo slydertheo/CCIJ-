@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCIJ - Annexes du Rapport de Stage</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        .page-break { page-break-after: always; margin-top: 60px; }
+        h1 { color: #B5121B; font-size: 2.5em; margin: 40px 0 20px; border-bottom: 3px solid #B5121B; padding-bottom: 10px; }
+        h2 { color: #B5121B; font-size: 1.8em; margin: 30px 0 15px; }
+        h3 { color: #666; font-size: 1.3em; margin: 20px 0 10px; }
+        p { margin: 15px 0; text-align: justify; }
+        .screenshot { margin: 20px 0; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .screenshot img { width: 100%; height: auto; display: block; }
+        .caption { background: #f9f9f9; padding: 12px; font-size: 0.9em; color: #666; font-style: italic; border-top: 1px solid #ddd; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .code-block {
+            background: #f5f5f5;
+            border-left: 4px solid #B5121B;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+        .schema {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #0288d1;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .example-qa { margin: 20px 0; background: #fafafa; padding: 15px; border-radius: 6px; border-left: 4px solid #4CAF50; }
+        .question { color: #0066cc; font-weight: bold; margin-bottom: 8px; }
+        .answer { color: #333; margin-left: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #B5121B; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .footer { text-align: center; color: #999; font-size: 0.9em; margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; }
+        .clearfix::after { content: ""; display: table; clear: both; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+<!-- ================== ANNEXE A: CAPTURES D'ÉCRAN ================== -->
+<div class="page-break">
+    <h1>Annexe A — Captures d'écran de l'application CCIJ</h1>
+    <p>Présentation visuelle de l'interface utilisateur de la plateforme de réservation de salles. Ces captures illustrent les principaux workflows : gestion administrative, planification, et interfaces prestataires.</p>
+
+    <h2>1. Tableau de bord administrateur — Vue Réservations</h2>
+    <div class="screenshot">
+        <img src="screenshots/01_admin_reservations.png" alt="Tableau de bord admin" style="width: 100%; height: auto;">
+    </div>
+    <div class="caption">Écran principal avec KPIs, liste des réservations et filtres. Boutons d'action contextuels par statut.</div>
+
+    <h2>2. Calendrier mensuel avec gestion des disponibilités</h2>
+    <div class="screenshot">
+        <img src="screenshots/02_calendrier.png" alt="Calendrier" style="width: 100%; height: auto;">
+    </div>
+    <div class="caption">Vue mensuelle avec code couleur : vert (libre) | orange (partiel) | rouge (complet). Cliquer sur un jour pour ajouter une réservation.</div>
+
+    <h2>3. Modal de détail réservation — Fiche client complète</h2>
+    <div class="screenshot">
+        <img src="screenshots/03_detail_modal.png" alt="Détail réservation" style="width: 100%; height: auto;">
+    </div>
+    <div class="caption">Fiche détaillée : informations client, créneaux, détail de la facturation, boutons d'action (Confirmer/Refuser).</div>
+
+    <h2>4. Assistant IA intégré — Panel latéral</h2>
+    <div class="screenshot">
+        <img src="screenshots/04_ia_panel.png" alt="Assistant IA" style="width: 100%; height: auto;">
+    </div>
+    <div class="caption">Panneau de chat IA accessible depuis le tableaux de bord. Utilisation de tools pour requêtes complexes.</div>
+
+    <h2>5. Espace prestataires — Planning et missions</h2>
+    <div class="screenshot">
+        <img src="screenshots/05_prestataires.png" alt="Espace prestataires" style="width: 100%; height: auto;">
+    </div>
+    <div class="caption">Planning semaine avec missions assignées. Sélection de prestataire pour consultation détaillée de l'agenda.</div>
+
+    <h2>6. Espace nettoyage — Coordination opérationnelle</h2>
+    <div class="screenshot">
+        <img src="screenshots/06_nettoyage.png" alt="Espace nettoyage" style="width: 100%; height: auto;">
+    </div>
+    <div class="caption">Planning nettoyage avec KPIs (3 interventions, 10 en attente, 11 confirmées). Documents et procédures téléchargeables.</div>
+
+</div>
+
+<!-- ================== ANNEXE B: ARCHITECTURE ================== -->
+<div class="page-break">
+    <h1>Annexe B &mdash; Architecture technique d&eacute;taill&eacute;e</h1>
+
+    <h2>Sch&eacute;ma d&apos;architecture g&eacute;n&eacute;rale</h2>
+    <div class="schema" style="padding:30px 10px;">
+        <svg width="100%" height="530" viewBox="0 0 860 530" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+            <defs>
+                <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+                </marker>
+            </defs>
+            <!-- Row 0: Browsers -->
+            <rect x="10" y="10" width="840" height="60" fill="#E3F2FD" stroke="#0288D1" stroke-width="2" rx="8"/>
+            <text x="430" y="28" font-size="13" font-weight="bold" text-anchor="middle" fill="#0288D1">NAVIGATEUR &mdash; Clients &bull; Admin &bull; Prestataires &bull; Nettoyage</text>
+            <rect x="30" y="35" width="120" height="24" fill="#BBDEFB" stroke="#0288D1" rx="4"/>
+            <text x="90" y="52" font-size="11" text-anchor="middle" fill="#01579B">Espace client</text>
+            <rect x="175" y="35" width="120" height="24" fill="#BBDEFB" stroke="#0288D1" rx="4"/>
+            <text x="235" y="52" font-size="11" text-anchor="middle" fill="#01579B">Interface Admin</text>
+            <rect x="320" y="35" width="130" height="24" fill="#BBDEFB" stroke="#0288D1" rx="4"/>
+            <text x="385" y="52" font-size="11" text-anchor="middle" fill="#01579B">Espace prestataires</text>
+            <rect x="475" y="35" width="130" height="24" fill="#BBDEFB" stroke="#0288D1" rx="4"/>
+            <text x="540" y="52" font-size="11" text-anchor="middle" fill="#01579B">Espace nettoyage</text>
+            <rect x="630" y="35" width="100" height="24" fill="#BBDEFB" stroke="#0288D1" rx="4"/>
+            <text x="680" y="52" font-size="11" text-anchor="middle" fill="#01579B">HTTPS</text>
+            <line x1="430" y1="70" x2="430" y2="100" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+            <!-- Row 1: nginx -->
+            <rect x="10" y="102" width="840" height="48" fill="#E8F5E9" stroke="#388E3C" stroke-width="2" rx="8"/>
+            <text x="430" y="122" font-size="13" font-weight="bold" text-anchor="middle" fill="#2E7D32">nginx &mdash; Reverse Proxy &bull; port 80</text>
+            <text x="430" y="140" font-size="11" text-anchor="middle" fill="#388E3C">/ &rarr; Next.js :3001 &nbsp;&nbsp;&nbsp; /api/* &rarr; Express.js :3000 &nbsp;&nbsp;&nbsp; gzip &bull; cache statique &bull; SSL</text>
+            <line x1="250" y1="150" x2="250" y2="183" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="630" y1="150" x2="630" y2="183" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+            <!-- Row 2a: Next.js -->
+            <rect x="10" y="185" width="480" height="115" fill="#FFF8E1" stroke="#F9A825" stroke-width="2" rx="8"/>
+            <text x="250" y="207" font-size="13" font-weight="bold" text-anchor="middle" fill="#E65100">Frontend &mdash; Next.js 15 (TypeScript / React 19)</text>
+            <rect x="25" y="216" width="135" height="30" fill="#FFF9C4" stroke="#F9A825" rx="4"/>
+            <text x="92" y="231" font-size="11" text-anchor="middle" fill="#5D4037">App Router (SSR)</text>
+            <text x="92" y="243" font-size="10" text-anchor="middle" fill="#888">Client + Server comps</text>
+            <rect x="175" y="216" width="135" height="30" fill="#FFF9C4" stroke="#F9A825" rx="4"/>
+            <text x="242" y="231" font-size="11" text-anchor="middle" fill="#5D4037">TailwindCSS / DaisyUI</text>
+            <text x="242" y="243" font-size="10" text-anchor="middle" fill="#888">UI responsive</text>
+            <rect x="325" y="216" width="150" height="30" fill="#FFF9C4" stroke="#F9A825" rx="4"/>
+            <text x="400" y="231" font-size="11" text-anchor="middle" fill="#5D4037">Context API</text>
+            <text x="400" y="243" font-size="10" text-anchor="middle" fill="#888">admin / client / prest.</text>
+            <text x="250" y="272" font-size="11" text-anchor="middle" fill="#777">Pages: /admin &bull; /client &bull; /prestataires &bull; /nettoyage &bull; /login</text>
+            <text x="250" y="289" font-size="11" text-anchor="middle" fill="#777">Comps: TabReservations &bull; ModalDetail &bull; TabCalendrier &bull; IAPanel</text>
+            <!-- Row 2b: Express -->
+            <rect x="510" y="185" width="340" height="115" fill="#FCE4EC" stroke="#C2185B" stroke-width="2" rx="8"/>
+            <text x="680" y="207" font-size="13" font-weight="bold" text-anchor="middle" fill="#880E4F">Backend &mdash; Express.js (Node.js 20)</text>
+            <rect x="525" y="216" width="140" height="30" fill="#F8BBD0" stroke="#C2185B" rx="4"/>
+            <text x="595" y="231" font-size="11" text-anchor="middle" fill="#5D4037">REST API</text>
+            <text x="595" y="243" font-size="10" text-anchor="middle" fill="#888">reservations &bull; auth &bull; ai</text>
+            <rect x="685" y="216" width="150" height="30" fill="#F8BBD0" stroke="#C2185B" rx="4"/>
+            <text x="760" y="231" font-size="11" text-anchor="middle" fill="#5D4037">JWT &bull; PBKDF2</text>
+            <text x="760" y="243" font-size="10" text-anchor="middle" fill="#888">Middleware auth</text>
+            <text x="680" y="272" font-size="11" text-anchor="middle" fill="#777">Routes: /api/reservations &bull; /api/auth &bull; /api/ai &bull; /api/prestataires</text>
+            <text x="680" y="289" font-size="11" text-anchor="middle" fill="#777">Agentic loop Claude 3.5 &bull; Tool Calling &bull; Thread management</text>
+            <line x1="250" y1="300" x2="250" y2="355" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="680" y1="300" x2="680" y2="355" stroke="#555" stroke-width="2" marker-end="url(#arr)"/>
+            <!-- Row 3a: PostgreSQL -->
+            <rect x="10" y="357" width="480" height="100" fill="#EDE7F6" stroke="#512DA8" stroke-width="2" rx="8"/>
+            <text x="250" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#512DA8">PostgreSQL 15</text>
+            <rect x="25" y="387" width="100" height="26" fill="#D1C4E9" stroke="#7B1FA2" rx="4"/>
+            <text x="75" y="404" font-size="10" text-anchor="middle" fill="#4A148C">reservations</text>
+            <rect x="140" y="387" width="100" height="26" fill="#D1C4E9" stroke="#7B1FA2" rx="4"/>
+            <text x="190" y="404" font-size="10" text-anchor="middle" fill="#4A148C">clients</text>
+            <rect x="255" y="387" width="100" height="26" fill="#D1C4E9" stroke="#7B1FA2" rx="4"/>
+            <text x="305" y="404" font-size="10" text-anchor="middle" fill="#4A148C">admin_users</text>
+            <rect x="370" y="387" width="100" height="26" fill="#D1C4E9" stroke="#7B1FA2" rx="4"/>
+            <text x="420" y="404" font-size="10" text-anchor="middle" fill="#4A148C">threads &bull; audit</text>
+            <text x="250" y="444" font-size="10" text-anchor="middle" fill="#777">ENUM statut_reservation &bull; Pool pg &bull; Migrations auto au d&eacute;marrage</text>
+            <!-- Row 3b: Anthropic -->
+            <rect x="510" y="357" width="340" height="100" fill="#E8EAF6" stroke="#3F51B5" stroke-width="2" rx="8"/>
+            <text x="680" y="378" font-size="13" font-weight="bold" text-anchor="middle" fill="#3F51B5">Anthropic API &mdash; Claude 3.5 Sonnet</text>
+            <rect x="525" y="387" width="145" height="26" fill="#C5CAE9" stroke="#3F51B5" rx="4"/>
+            <text x="597" y="404" font-size="10" text-anchor="middle" fill="#1A237E">Tool Calling (6 tools)</text>
+            <rect x="690" y="387" width="145" height="26" fill="#C5CAE9" stroke="#3F51B5" rx="4"/>
+            <text x="762" y="404" font-size="10" text-anchor="middle" fill="#1A237E">Thread memory</text>
+            <text x="680" y="444" font-size="10" text-anchor="middle" fill="#777">Persistance conversations &bull; Boucle agentique max 10 it&eacute;rations</text>
+            <!-- Docker footer -->
+            <rect x="10" y="470" width="840" height="42" fill="#E0F2F1" stroke="#00695C" stroke-width="2" rx="8"/>
+            <text x="430" y="495" font-size="12" font-weight="bold" text-anchor="middle" fill="#00695C">Docker Compose &mdash; 3 conteneurs: cj-frontend (:80) &bull; cj-api (:3000) &bull; cj-postgres (:5432) &mdash; r&eacute;seau bridge interne</text>
+        </svg>
+    </div>
+
+    <h2>Sch&eacute;ma de la base de donn&eacute;es</h2>
+    <div style="overflow-x:auto;">
+    <svg width="100%" height="340" viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" font-family="Courier New, monospace" font-size="11">
+        <defs>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+            </marker>
+            <marker id="arr2b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="#0288D1"/>
+            </marker>
+        </defs>
+        <!-- reservations table -->
+        <rect x="10" y="10" width="200" height="185" fill="#EDE7F6" stroke="#512DA8" stroke-width="2" rx="6"/>
+        <rect x="10" y="10" width="200" height="28" fill="#512DA8" rx="6"/>
+        <rect x="10" y="33" width="200" height="5" fill="#512DA8"/>
+        <text x="110" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">reservations</text>
+        <text x="20" y="60" fill="#5D4037">id (serial PK)</text>
+        <text x="20" y="76" fill="#333">reference (varchar)</text>
+        <text x="20" y="92" fill="#B71C1C">client_id (FK)</text>
+        <text x="20" y="108" fill="#333">date (date)</text>
+        <text x="20" y="124" fill="#333">creneaux (jsonb)</text>
+        <text x="20" y="140" fill="#333">catering (jsonb)</text>
+        <text x="20" y="156" fill="#7B1FA2">statut (ENUM)</text>
+        <text x="20" y="172" fill="#333">price_total (numeric)</text>
+        <text x="20" y="188" fill="#333">created_at</text>
+        <!-- clients table -->
+        <rect x="240" y="10" width="180" height="165" fill="#E8F5E9" stroke="#388E3C" stroke-width="2" rx="6"/>
+        <rect x="240" y="10" width="180" height="28" fill="#388E3C" rx="6"/>
+        <rect x="240" y="33" width="180" height="5" fill="#388E3C"/>
+        <text x="330" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">clients</text>
+        <text x="250" y="60" fill="#5D4037">id (serial PK)</text>
+        <text x="250" y="76" fill="#333">nom, prenom</text>
+        <text x="250" y="92" fill="#333">email (unique)</text>
+        <text x="250" y="108" fill="#333">telephone</text>
+        <text x="250" y="124" fill="#333">societe</text>
+        <text x="250" y="140" fill="#333">type_client</text>
+        <text x="250" y="156" fill="#333">created_at</text>
+        <!-- admin_users table -->
+        <rect x="450" y="10" width="180" height="145" fill="#FFF3E0" stroke="#E65100" stroke-width="2" rx="6"/>
+        <rect x="450" y="10" width="180" height="28" fill="#E65100" rx="6"/>
+        <rect x="450" y="33" width="180" height="5" fill="#E65100"/>
+        <text x="540" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">admin_users</text>
+        <text x="460" y="60" fill="#5D4037">login (PK)</text>
+        <text x="460" y="76" fill="#333">password_hash</text>
+        <text x="460" y="92" fill="#333">roles (text[])</text>
+        <text x="460" y="108" fill="#333">actif (boolean)</text>
+        <text x="460" y="124" fill="#333">created_at</text>
+        <!-- threads table -->
+        <rect x="660" y="10" width="150" height="145" fill="#E1F5FE" stroke="#0288D1" stroke-width="2" rx="6"/>
+        <rect x="660" y="10" width="150" height="28" fill="#0288D1" rx="6"/>
+        <rect x="660" y="33" width="150" height="5" fill="#0288D1"/>
+        <text x="735" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="12">threads</text>
+        <text x="670" y="60" fill="#5D4037">id (serial PK)</text>
+        <text x="670" y="76" fill="#B71C1C">reservation_id (FK)</text>
+        <text x="670" y="92" fill="#333">messages (jsonb)</text>
+        <text x="670" y="108" fill="#333">unread_admin</text>
+        <text x="670" y="124" fill="#333">unread_client</text>
+        <text x="670" y="140" fill="#333">updated_at</text>
+        <!-- audit_log table -->
+        <rect x="240" y="230" width="210" height="95" fill="#FCE4EC" stroke="#C2185B" stroke-width="2" rx="6"/>
+        <rect x="240" y="230" width="210" height="28" fill="#C2185B" rx="6"/>
+        <rect x="240" y="253" width="210" height="5" fill="#C2185B"/>
+        <text x="345" y="250" text-anchor="middle" fill="white" font-weight="bold" font-size="12">audit_log</text>
+        <text x="250" y="275" fill="#5D4037">id &bull; timestamp</text>
+        <text x="250" y="291" fill="#333">admin_login (FK)</text>
+        <text x="250" y="307" fill="#333">action &bull; old/new_value</text>
+        <!-- ENUM statut box -->
+        <rect x="10" y="215" width="200" height="115" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2" rx="6"/>
+        <rect x="10" y="215" width="200" height="22" fill="#7B1FA2" rx="6"/>
+        <rect x="10" y="232" width="200" height="4" fill="#7B1FA2"/>
+        <text x="110" y="231" text-anchor="middle" fill="white" font-weight="bold" font-size="11">ENUM statut_reservation</text>
+        <text x="20" y="253" fill="#4A148C">en_attente &bull; confirmee</text>
+        <text x="20" y="269" fill="#4A148C">en_cours &bull; a_facturer</text>
+        <text x="20" y="285" fill="#4A148C">facturee &bull; cloturee</text>
+        <text x="20" y="301" fill="#4A148C">relance &bull; annulee</text>
+        <!-- FK lines -->
+        <line x1="210" y1="92" x2="240" y2="92" stroke="#B71C1C" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr2)"/>
+        <line x1="110" y1="195" x2="110" y2="320" stroke="#666" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="110" y1="320" x2="735" y2="320" stroke="#666" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="735" y1="320" x2="735" y2="155" stroke="#0288D1" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr2b)"/>
+        <line x1="110" y1="215" x2="110" y2="195" stroke="#7B1FA2" stroke-width="2" marker-end="url(#arr2)"/>
+    </svg>
+    </div>
+
+    <div class="info-box" style="margin-top:20px;">
+        <strong>Stack technologique compl&egrave;te</strong><br>
+        <strong>Frontend&nbsp;:</strong> Next.js 15 &bull; TypeScript &bull; React 19 &bull; TailwindCSS &bull; DaisyUI<br>
+        <strong>Backend&nbsp;:</strong> Express.js &bull; Node.js 20 &bull; PostgreSQL 15 &bull; Anthropic Claude 3.5 Sonnet<br>
+        <strong>S&eacute;curit&eacute;&nbsp;:</strong> JWT (HS256) &bull; PBKDF2 (100 000 it&eacute;rations) &bull; CORS strict &bull; Validation input<br>
+        <strong>Infrastructure&nbsp;:</strong> Docker &bull; Docker Compose &bull; nginx reverse proxy &bull; r&eacute;seau bridge interne
+    </div>
+</div>
+
+<!-- ================== ANNEXE C: CONVERSATION IA ================== -->
+<div class="page-break">
+    <h1>Annexe C &mdash; Exemple de conversation de l&apos;assistant IA</h1>
+    <p>L&apos;assistant IA est int&eacute;gr&eacute; directement dans l&apos;interface d&apos;administration. Il dispose de 6 outils (<em>tools</em>) lui permettant d&apos;interroger la base de donn&eacute;es en langage naturel. Voici un exemple de session illustrant le m&eacute;canisme de <em>tool calling</em>.</p>
+
+    <div style="border:2px solid #ddd;border-radius:10px;overflow:hidden;margin:25px 0;box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+        <!-- User turn -->
+        <div style="background:#F3F4F6;padding:18px 22px;border-bottom:1px solid #ddd;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <div style="background:#6366F1;color:white;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-weight:bold;font-size:14px;">A</div>
+                <span style="font-weight:bold;color:#374151;">Admin</span>
+                <span style="color:#9CA3AF;font-size:0.85em;">10:42</span>
+            </div>
+            <p style="margin:0;color:#111827;font-size:1.05em;">La salle est-elle disponible le 14 juin&nbsp;?</p>
+        </div>
+        <!-- Tool call block -->
+        <div style="background:#1E1E2E;padding:16px 22px;border-bottom:1px solid #333;">
+            <div style="color:#7C85BF;font-size:0.82em;font-family:monospace;margin-bottom:10px;">&#9881; Tool appel&eacute; par l&apos;IA</div>
+            <div style="background:#2A2A3E;border-radius:6px;padding:14px;font-family:'Courier New',monospace;font-size:0.88em;color:#A9B1D6;">
+                <span style="color:#BB9AF7;">check_availability</span>(<br>
+                &nbsp;&nbsp;<span style="color:#9ECE6A;">"date"</span>: <span style="color:#F7768E;">"2026-06-14"</span>,<br>
+                &nbsp;&nbsp;<span style="color:#9ECE6A;">"creneaux"</span>: <span style="color:#F7768E;">["matin", "aprem", "soiree"]</span><br>
+                )<br><br>
+                <span style="color:#7C85BF;">// R&eacute;ponse base de donn&eacute;es :</span><br>
+                { <span style="color:#9ECE6A;">"matin"</span>: <span style="color:#E0AF68;">false</span>, <span style="color:#9ECE6A;">"aprem"</span>: <span style="color:#73DACA;">true</span>, <span style="color:#9ECE6A;">"soiree"</span>: <span style="color:#73DACA;">true</span> }
+            </div>
+        </div>
+        <!-- Assistant turn -->
+        <div style="background:#FFFFFF;padding:18px 22px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <div style="background:#B5121B;color:white;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-weight:bold;font-size:13px;">IA</div>
+                <span style="font-weight:bold;color:#374151;">Assistant CCIJ</span>
+                <span style="color:#9CA3AF;font-size:0.85em;">10:42</span>
+            </div>
+            <p style="margin:0 0 8px 0;color:#111827;">Oui, le cr&eacute;neau <strong>apr&egrave;s-midi</strong> est disponible le 14 juin.</p>
+            <p style="margin:0;color:#374151;">Le matin est d&eacute;j&agrave; r&eacute;serv&eacute;. La soir&eacute;e est &eacute;galement libre si vous souhaitez prolonger. Voulez-vous que je proc&egrave;de &agrave; la r&eacute;servation pour l&apos;apr&egrave;s-midi&nbsp;?</p>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <strong>M&eacute;canisme technique&nbsp;:</strong> L&apos;IA analyse l&apos;intention &rarr; appelle <code>check_availability</code> avec les param&egrave;tres extraits &rarr; interpr&egrave;te le r&eacute;sultat JSON &rarr; formule une r&eacute;ponse en fran&ccedil;ais. La boucle agentique peut encha&icirc;ner plusieurs tools en une seule interaction.
+    </div>
+
+    <h2 style="margin-top:35px;">Tools disponibles dans l&apos;assistant</h2>
+    <table>
+        <tr><th>Tool</th><th>Param&egrave;tres</th><th>Action</th></tr>
+        <tr><td><code>check_availability</code></td><td>date, creneaux</td><td>V&eacute;rifier disponibilit&eacute; de la salle</td></tr>
+        <tr><td><code>get_pricing</code></td><td>creneaux, catering_ids</td><td>Calculer un devis en temps r&eacute;el</td></tr>
+        <tr><td><code>create_reservation</code></td><td>client_data, date, creneaux</td><td>Cr&eacute;er une r&eacute;servation en base</td></tr>
+        <tr><td><code>list_reservations</code></td><td>filters (statut, date, client)</td><td>Requ&ecirc;ter et filtrer les r&eacute;servations</td></tr>
+        <tr><td><code>update_statut</code></td><td>reservation_id, new_statut</td><td>Changer le statut d&apos;une r&eacute;servation</td></tr>
+        <tr><td><code>send_notification</code></td><td>client_id, message, type</td><td>Envoyer un email/SMS au client</td></tr>
+    </table>
+</div>
+
+<!-- ================== ANNEXE D: EXTRAITS DE CODE ================== -->
+<div class="page-break">
+    <h1>Annexe D &mdash; Extraits de code significatifs</h1>
+
+    <h2>1. Boucle agentique &mdash; <code>backend/routes/ai.js</code></h2>
+    <div class="code-block">
+// Boucle principale : l'IA peut appeler plusieurs tools en chaine
+async function runAgentLoop(messages, maxIter = 10) {
+  for (let i = 0; i &lt; maxIter; i++) {
+    const res = await anthropic.messages.create({
+      model: 'claude-3-5-sonnet-20241022',
+      max_tokens: 4096,
+      tools: TOOLS,
+      messages,
+    });
+    messages.push({ role: 'assistant', content: res.content });
+    if (res.stop_reason === 'end_turn') return res;  // reponse finale
+    for (const block of res.content) {
+      if (block.type !== 'tool_use') continue;
+      const output = await executeTool(block.name, block.input);
+      messages.push({ role: 'user', content: [{
+        type: 'tool_result', tool_use_id: block.id,
+        content: JSON.stringify(output),
+      }]});
+    }
+  }
+  throw new Error('Max iterations reached');
+}</div>
+    <div class="caption">La boucle s&apos;arr&ecirc;te sur <code>end_turn</code> (r&eacute;ponse finale) ou l&egrave;ve une erreur apr&egrave;s 10 it&eacute;rations. Chaque r&eacute;sultat de tool est inject&eacute; dans le contexte avant l&apos;it&eacute;ration suivante.</div>
+
+    <h2>2. Calcul de prix &mdash; <code>backend/routes/reservations.js</code></h2>
+    <div class="code-block">
+// Calcul du total TTC a partir des creneaux et options choisies
+function calcPrix(creneaux = [], catering = [], supplements = [], prices) {
+  const TARIFS = { matin: 200, aprem: 200, soiree: 150 };
+  const base  = creneaux.reduce((s, c) => s + (TARIFS[c] ?? 0), 0);
+  const cat   = catering.reduce(
+    (s, item) => s + (prices[item.id] ?? 0) * (item.qty ?? 1), 0
+  );
+  const suppl = supplements.reduce(
+    (s, sup) => s + (typeof sup.price === 'number' ? sup.price : 0), 0
+  );
+  return { base, catering: cat, supplements: suppl,
+           total: base + cat + suppl };
+}</div>
+    <div class="caption">Fonction pure utilis&eacute;e &agrave; la fois dans l&apos;API (validation serveur) et le frontend (aper&ccedil;u temps r&eacute;el dans le modal de r&eacute;servation).</div>
+
+    <h2>3. Middleware JWT &mdash; <code>backend/server.js</code></h2>
+    <div class="code-block">
+// Middleware d'authentification - protege toutes les routes /api/*
+function requireAuth(req, res, next) {
+  const token = (req.headers.authorization || '').replace('Bearer ', '');
+  if (!token) return res.status(401).json({ error: 'Non authentifie' });
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET,
+                               { algorithms: ['HS256'] });
+    req.user = decoded;   // { login, roles, iat, exp }
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Token invalide ou expire' });
+  }
+}
+// Utilisation sur toutes les routes metier :
+app.use('/api/reservations', requireAuth, reservationsRouter);
+app.use('/api/ai',           requireAuth, aiRouter);</div>
+    <div class="caption">Le secret JWT est inject&eacute; via variable d&apos;environnement Docker. Les tokens expirent apr&egrave;s 8&thinsp;h ; le mot de passe admin est hach&eacute; en PBKDF2 (100&thinsp;000 it&eacute;rations).</div>
+</div>
+
+<!-- ================== ANNEXE E: CI/CD PIPELINE ================== -->
+<div class="page-break">
+    <h1>Annexe E &mdash; Pipeline CI/CD</h1>
+    <p>Le pipeline GitLab CI/CD automatise la construction, les tests et le d&eacute;ploiement de la plateforme CCIJ &agrave; chaque push sur la branche <code>main</code>. Trois stages s&eacute;quentiels garantissent la qualit&eacute; avant tout d&eacute;ploiement.</p>
+
+    <!-- Pipeline visual -->
+    <div style="background:#1A1A2E;border-radius:12px;padding:30px 20px;margin:25px 0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <div style="color:#A9B1D6;font-size:0.85em;font-family:monospace;">Pipeline #247 &nbsp;&bull;&nbsp; feat: add a_facturer status &nbsp;&bull;&nbsp; <span style="color:#73DACA;">&#9679; passed</span> &nbsp;&bull;&nbsp; 3m 42s</div>
+            <div style="color:#9CA3AF;font-size:0.8em;font-family:monospace;">main &bull; theo.freyburger</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0;">
+            <!-- BUILD -->
+            <div style="flex:1;text-align:center;">
+                <div style="color:#BB9AF7;font-size:0.78em;font-family:monospace;margin-bottom:10px;letter-spacing:0.05em;">BUILD</div>
+                <div style="background:#16213E;border:1px solid #2A2A4E;border-radius:8px;padding:12px 8px;margin:0 4px;">
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;margin-bottom:8px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">build:frontend</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">npm install &bull; next build</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">1m 12s</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;margin-bottom:8px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">build:backend</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">npm install &bull; eslint</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 28s</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">docker:build</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">docker compose build</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 55s</div></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;padding-top:58px;color:#4A5568;font-size:1.5em;margin:0 4px;">&rarr;</div>
+            <!-- PRE-RELEASE -->
+            <div style="flex:1;text-align:center;">
+                <div style="color:#F7768E;font-size:0.78em;font-family:monospace;margin-bottom:10px;letter-spacing:0.05em;">PRE-RELEASE</div>
+                <div style="background:#16213E;border:1px solid #2A2A4E;border-radius:8px;padding:12px 8px;margin:0 4px;">
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;margin-bottom:8px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">test:unit</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">vitest run</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 18s</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;margin-bottom:8px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">test:api</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">routes &bull; auth &bull; pricing</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 22s</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">security:audit</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">npm audit &bull; trivy scan</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 11s</div></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;padding-top:58px;color:#4A5568;font-size:1.5em;margin:0 4px;">&rarr;</div>
+            <!-- RELEASE -->
+            <div style="flex:1;text-align:center;">
+                <div style="color:#9ECE6A;font-size:0.78em;font-family:monospace;margin-bottom:10px;letter-spacing:0.05em;">RELEASE</div>
+                <div style="background:#16213E;border:1px solid #2A2A4E;border-radius:8px;padding:12px 8px;margin:0 4px;">
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;margin-bottom:8px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">push:registry</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">docker push :latest</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 31s</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#0D3B26;border-radius:6px;margin-bottom:8px;">
+                        <span style="color:#73DACA;">&#10003;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">deploy:staging</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">ssh &bull; compose up -d</div><div style="color:#73DACA;font-size:0.72em;font-family:monospace;">0m 25s</div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:#132B4D;border-radius:6px;border:1px dashed #3B82F6;">
+                        <span style="color:#60A5FA;">&#9646;</span>
+                        <div style="text-align:left;"><div style="color:#E2E8F0;font-size:0.82em;font-family:monospace;">deploy:prod</div><div style="color:#9CA3AF;font-size:0.72em;font-family:monospace;">manuel &bull; protection</div><div style="color:#60A5FA;font-size:0.72em;font-family:monospace;">en attente</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2>Configuration <code>.gitlab-ci.yml</code></h2>
+    <div class="code-block">
+stages: [build, pre-release, release]
+
+build:frontend:
+  stage: build
+  script: [cd frontend, npm install, npm run build]
+  artifacts: { paths: [frontend/.next/] }
+
+test:api:
+  stage: pre-release
+  script: [cd backend, npm install, npm test]
+  needs: [build:frontend]
+
+deploy:staging:
+  stage: release
+  script: [docker compose -f docker-compose.yml up -d --build]
+  environment: { name: staging, url: "https://staging.ccij.ch" }
+  only: [main]
+
+deploy:prod:
+  stage: release
+  when: manual         # declenchement manuel obligatoire
+  environment: { name: production, url: "https://ccij.ch" }</div>
+    <div class="caption">Le d&eacute;ploiement en production (<code>deploy:prod</code>) n&eacute;cessite une validation manuelle dans GitLab, garantissant une revue humaine avant toute mise en ligne.</div>
+</div>
+
+<!-- ================== FOOTER ================== -->
+<div style="margin-top:80px;">
+    <div class="footer">
+        <p><strong>CCIJ &mdash; Plateforme de gestion de r&eacute;servations de salles</strong></p>
+        <p>Rapport de stage &mdash; Licence Professionnelle D&eacute;veloppement Web</p>
+        <p>Universit&eacute; de Strasbourg | 2026</p>
+        <p style="margin-top:30px;color:#ccc;">Fin des annexes</p>
+    </div>
+</div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+/* Import du CSS global – chemin relatif pour être bundlé par Next.js (pas de fetch navigateur) */
+@import './style.css';

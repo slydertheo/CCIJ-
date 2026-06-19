@@ -1,0 +1,121 @@
+﻿# ============================================================
+# CJ – Réservation de Salles
+# Pipeline GitLab CI/CD
+# ============================================================
+
+stages:
+  - build
+  - pre-release
+  - release
+
+# ─────────────────────────────────────────────────────────────
+# BUILD – Construit et pousse les images Docker
+# ─────────────────────────────────────────────────────────────
+build-job:
+  stage: build
+  variables:
+    IMAGE_NAME: cj-reservation
+  script:
+    - VERSION_NUMBER="$(cat $CI_PROJECT_DIR/VERSION)-r${CI_PIPELINE_IID}"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username $CI_REGISTRY_USER --password-stdin
+    - docker build --build-arg NEXT_BASE_PATH=/ccij-reservation -t ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${VERSION_NUMBER} ./frontend
+    - docker push ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${VERSION_NUMBER}
+    - docker tag ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${VERSION_NUMBER} ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+    - docker push ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+  tags:
+    - docker-on-host
+
+build-api-job:
+  stage: build
+  variables:
+    IMAGE_NAME: cj-api
+  script:
+    - VERSION_NUMBER="$(cat $CI_PROJECT_DIR/VERSION)-r${CI_PIPELINE_IID}"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username $CI_REGISTRY_USER --password-stdin
+    - docker build -t ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${VERSION_NUMBER} ./backend
+    - docker push ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${VERSION_NUMBER}
+    - docker tag ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${VERSION_NUMBER} ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+    - docker push ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+  tags:
+    - docker-on-host
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'scheduled'
+      when: always
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'web'
+      when: always
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: on_success
+    - when: never
+
+# ─────────────────────────────────────────────────────────────
+# PRE-RELEASE – Génère les notes de version
+# ─────────────────────────────────────────────────────────────
+pre-release-job:
+  stage: pre-release
+  image: bitnamisecure/git
+  script:
+    - echo "Preparing release notes..."
+    - RELEASE_NUMBER=$(cat VERSION)
+    - RELEASE_NAME="${CI_PROJECT_TITLE} - V$RELEASE_NUMBER"
+    - echo "RELEASE_NUMBER=$RELEASE_NUMBER" >> build.env
+    - echo "Release name is $RELEASE_NAME"
+    - echo "# $RELEASE_NAME" > release-notes.md
+    - echo "* **Date**:" ${CI_COMMIT_TIMESTAMP} >> release-notes.md
+    - echo "* **Created by**:" ${GITLAB_USER_NAME} >> release-notes.md
+    - echo "## Changes" >> release-notes.md
+    - (git log $(git describe --tags --abbrev=0)..HEAD --pretty=format:"* %s" --no-merges -i -E | grep --invert-match "# Conflicts" | sort -u) >> release-notes.md
+  artifacts:
+    paths:
+      - release-notes.md
+    expire_in: 1 week
+    reports:
+      dotenv: build.env
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'scheduled'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: on_success
+    - if: $CI_PIPELINE_SOURCE == 'web'
+      when: on_success
+    - when: never
+  tags:
+    - docker-executor
+
+# ─────────────────────────────────────────────────────────────
+# RELEASE – Crée le tag et la release GitLab
+# ─────────────────────────────────────────────────────────────
+release-job:
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  stage: release
+  script: echo "Creating Release V$RELEASE_NUMBER-r$CI_PIPELINE_IID"
+  release:
+    tag_name: "v$RELEASE_NUMBER-r$CI_PIPELINE_IID"
+    description: './release-notes.md'
+    name: "Release $RELEASE_NUMBER (r$CI_PIPELINE_IID)"
+  needs:
+    - job: pre-release-job
+      artifacts: true
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'scheduled'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: on_success
+    - if: $CI_PIPELINE_SOURCE == 'web'
+      when: on_success
+    - when: never
+  tags:
+    - docker-executor

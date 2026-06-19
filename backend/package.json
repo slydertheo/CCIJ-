@@ -1,0 +1,17 @@
+﻿{
+  "name": "cj-api",
+  "version": "1.0.0",
+  "description": "API REST CJ – Réservation salle de conférence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@elevenlabs/elevenlabs-js": "^2.3.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "pg": "8.11.3"
+  }
+}

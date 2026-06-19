@@ -1,0 +1,23 @@
+# Docker / infra (ne pas committer)
+docker-compose.yml
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.code-workspace
+
+# Logs
+*.log
+
+# Next.js build artifacts
+frontend/.next/
+frontend/node_modules/
+
+# Node
+node_modules/
+.env
